@@ -26,12 +26,26 @@ LINE = (
 )
 
 
-def main() -> None:
-    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+def output_dir() -> str:
+    """Directory the entry file goes to (MAKEFUN_OUTPUT_DIR or /output)."""
+    return os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+
+
+def write_entry() -> str:
+    """Write LINE plus one trailing newline to <output dir>/entry.txt.
+
+    Creates the output directory if needed and returns the file path.
+    """
+    out_dir = output_dir()
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, "entry.txt")
     with open(path, "w", encoding="utf-8", newline="\n") as fh:
         fh.write(LINE + "\n")
+    return path
+
+
+def main() -> None:
+    write_entry()
 
 
 if __name__ == "__main__":
